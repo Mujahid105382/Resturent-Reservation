@@ -1,10 +1,10 @@
 import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { User } from "../models/User.js";
+import { User } from "../models/user.js";
 
 const router = express.Router();
-const JWT_SECRET = "yourSecretKey"; // use .env in real project
+const JWT_SECRET = process.env.JWT_SECRET || "secret123"; // put in .env
 
 // Signup
 router.post("/signup", async (req, res) => {
@@ -16,8 +16,8 @@ router.post("/signup", async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const user = new User({ name, email, password: hashedPassword });
-    await user.save();
+    const newUser = new User({ name, email, password: hashedPassword });
+    await newUser.save();
 
     res.json({ msg: "Signup successful" });
   } catch (error) {
